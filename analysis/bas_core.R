@@ -1,5 +1,5 @@
 # ==============================================================================
-# bas_core.R — shared engine for the BAS simulations (2026-10)
+# bas_core.R — shared engine for the BAS simulations (2026-10; 2026-12: optional min_node for the QRF engine, default unchanged)
 #
 # Acquisition:  a(x) = W_rich * mu_rich(x) + W_uniq * mu_uniq(x) + W_unc * sigma(x)
 #   mu_rich : predicted richness
@@ -29,7 +29,7 @@ richness_of <- function(pa, S) sum(Matrix::colSums(pa[S, , drop = FALSE]) > 0)
 # ---- Engine: regression kriging with automap variogram -----------------------
 # master_data must contain X, Y and the covariates named in `covs`
 # NOTE: automap::autofitVariogram can crash the R session with very few training points
-# (observed with 5 points); below MIN_AUTOFIT sites a nugget-only model (the covariate regression) is used.
+# (observed with 5 points); below MIN_AUTOFIT sites the rule in SMALL_N_RULE is used instead (default: a fixed exponential variogram).
 MIN_AUTOFIT <- 10
 SMALL_N_RULE <- "fixed_exp"   # "fixed_exp": exponential variogram with psill = var(y), range = median pairwise distance; "nugget": covariate regression only
 engine_rk <- function(master_data, S, U, y_rich, y_uniq, covs = c("pH", "WC")) {
@@ -58,12 +58,12 @@ engine_rk <- function(master_data, S, U, y_rich, y_uniq, covs = c("pH", "WC")) {
 }
 
 # ---- Engine: Quantile Regression Forest --------------------------------------
-engine_qrf <- function(master_data, S, U, y_rich, y_uniq, covs = c("pH", "MAT", "MAP", "SOC", "X", "Y"), n_trees = 200) {
+engine_qrf <- function(master_data, S, U, y_rich, y_uniq, covs = c("pH", "MAT", "MAP", "SOC", "X", "Y"), n_trees = 200, min_node = NULL) {
   tr <- master_data[S, covs, drop = FALSE]; cd <- master_data[U, covs, drop = FALSE]
   one <- function(y, se) {
     d <- tr; d$y <- y
     m <- tryCatch(ranger::ranger(y ~ ., data = d, num.trees = n_trees, quantreg = TRUE, keep.inbag = TRUE,
-                                 num.threads = 1, save.memory = TRUE), error = function(e) NULL)
+                                 num.threads = 1, save.memory = TRUE, min.node.size = min_node), error = function(e) NULL)   # min_node = NULL: ranger default (5)
     if (is.null(m)) return(NULL)
     if (se) { p <- predict(m, data = cd, type = "se"); list(mean = p$predictions, sd = p$se) }
     else list(mean = predict(m, data = cd)$predictions, sd = NULL)
@@ -80,7 +80,7 @@ acquisition <- function(p, w) w[1] * norm01(p$rich) + w[2] * norm01(p$uniq) + w[
 # returns integer vector of the final sampled indices in order of acquisition
 run_campaign <- function(strategy, master_data, pa, init, rnd_order, batch, n_batches,
                          engine = c("rk", "qrf"), w = c(1/3, 1/3, 1/3), covs = NULL, n_trees = 200,
-                         record = NULL) {
+                         record = NULL, min_node = NULL) {
   engine <- match.arg(engine)
   S <- init; U <- setdiff(seq_len(nrow(master_data)), init)
   if (!is.null(record)) record(S, 0)
@@ -98,7 +98,7 @@ run_campaign <- function(strategy, master_data, pa, init, rnd_order, batch, n_ba
     } else {
       y_rich <- master_data$TrueRichness[S]; y_uniq <- novelty_of(pa, S)
       p <- if (engine == "rk") engine_rk(master_data, S, U, y_rich, y_uniq, covs = if (is.null(covs)) c("pH", "WC") else covs)
-           else engine_qrf(master_data, S, U, y_rich, y_uniq, covs = if (is.null(covs)) c("pH", "MAT", "MAP", "SOC", "X", "Y") else covs, n_trees = n_trees)
+           else engine_qrf(master_data, S, U, y_rich, y_uniq, covs = if (is.null(covs)) c("pH", "MAT", "MAP", "SOC", "X", "Y") else covs, n_trees = n_trees, min_node = min_node)
       j <- if (is.null(p)) sample(length(U), k) else order(acquisition(p, w), decreasing = TRUE)[seq_len(k)]
       S <- c(S, U[j]); U <- U[-j]
     }

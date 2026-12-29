@@ -39,13 +39,14 @@ BAS_publication/
 ├── analysis/          # working directory: scripts + every file they read or write
 │   ├── bas_core.R     # shared engine: novelty, regression kriging, QRF, Oracle, pilot draws
 │   ├── plot_curves.R  # shared figure code for Fig. 2 and Fig. 3
-│   ├── 01–08_*.R      # main analyses (run in numeric order; see below)
+│   ├── 01–09_*.R      # main analyses (run in numeric order; see below)
+│   ├── 10–14_*.R      # additional analyses for the revised manuscript (R1)
 │   ├── *.csv          # local dataset (Shigyo et al. 2022)
 │   └── *.rds          # derived objects (regenerable; see "Data")
-├── results/           # simulation outputs used for the figures
+├── results/           # simulation outputs used for the figures and tables
 ├── figures/
-│   ├── main/          # Fig. 1–4 as used in the manuscript
-│   └── supplementary/ # weight grid searches (S1, S2) and spatial trajectories (S3, S4)
+│   ├── main/          # main figures (see "Figure numbering in the revised manuscript")
+│   └── supplementary/ # supplementary figures; revision_R1/ holds the two figures added in revision
 ├── LICENSE            # MIT (code)
 └── DATA_LICENSE.md    # CC BY 4.0 (data; see "Data")
 ```
@@ -59,7 +60,9 @@ Weights are passed through environment variables (`BAS_WEIGHTS`, `BAS_WEIGHTS_LO
 
 **Tuning and evaluation use disjoint pilot sets.** Pilot sets are generated from `seed = 123 + sim`. The grid searches use sims 1–50 (local) and 1–10 (global); the main simulations (01, 03, 04) use sims 51–150 and 11–110 (`SIM_OFFSET`). 01 and 03 also run a sensitivity arm with equal weights (1/3, 1/3, 1/3), plotted by 09 (Fig. S5).
 
-With fewer than 10 training sites the kriging engine uses a nugget-only model (the covariate regression) instead of an automatically fitted variogram, because `automap::autofitVariogram` crashed the R session on some 5-point pilot sets (`MIN_AUTOFIT` in `bas_core.R`).
+With fewer than 10 training sites the kriging engine uses a fixed exponential variogram (partial sill = variance of the training response, range = median pairwise distance among the training sites) instead of an automatically fitted variogram, because `automap::autofitVariogram` crashed the R session on some 5-point pilot sets (`MIN_AUTOFIT` and `SMALL_N_RULE` in `bas_core.R`).
+
+The figure numbers in this table are those of the submitted version, which the script and file names follow; see "Figure numbering in the revised manuscript" below.
 
 | Script | Produces | Figure |
 |---|---|---|
@@ -89,7 +92,48 @@ source("09_plot_FigS5_equal_weights.R")
 ```
 
 > [!NOTE]
-> If your R is linked to a multithreaded BLAS (OpenBLAS, MKL), set `OPENBLAS_NUM_THREADS=1` / `OMP_NUM_THREADS=1` in the environment **before** starting R. Scripts `01`, `03`, `05` and `07` spawn PSOCK worker processes, and each worker otherwise reserves several GB of virtual memory for BLAS thread buffers.
+> If your R is linked to a multithreaded BLAS (OpenBLAS, MKL), set `OPENBLAS_NUM_THREADS=1` / `OMP_NUM_THREADS=1` in the environment **before** starting R. Scripts `01`, `03`, `04`, `05`, `07` and `10` spawn PSOCK worker processes, and each worker otherwise reserves several GB of virtual memory for BLAS thread buffers.
+
+### Additional analyses for the revised manuscript (R1)
+
+Scripts 10–14 were added in revision. They re-run the evaluation campaigns of 01 and 03 with the same pilot sets, engines and weights, and store the order in which sites were selected, so that further summaries can be computed without new simulations. `bas_core.R` gained one optional argument (`min_node`, the minimum node size of the QRF engine); its default leaves the behaviour of 01–09 unchanged.
+
+| Script | Produces | Figure / table (revised manuscript) |
+|---|---|---|
+| `10_revision_trajectories.R` | Site-selection trajectories on the evaluation pilot sets. Local: BAS (regression kriging, tuned weights), BAS with weights (0.2, 0.4, 0.4), BAS with a QRF engine (covariates pH, WC, X, Y; minimum node size 1, and the ranger default of 5), Random, Oracle. Global: BAS, Random, Oracle. Also the rank correlation between predicted and observed richness at successive training-set sizes → `revision_trajectories_local.rds`, `revision_trajectories_global.rds` | — |
+| `11_revision_summaries.R` | Range-restricted taxa at several occupancy thresholds, Case 1 with alternative weights and engine, predictive skill of the richness model, share of manipulated-plot samples among the selected sites → `revision_summary.rds`, `FigS_Case1_EngineWeights.*`, `FigS_RangeRestrictedThresholds.*` | Fig. S4, S5 |
+| `12_revision_main_trajectory_figs.R` | Static spatial-trajectory figures for the main text (same campaigns as 08, seed 42; layout only differs) → `Fig3_SpatialTrajectory_local.*`, `Fig5_SpatialTrajectory_global.*` | Fig. 3, 5 |
+| `13_revision_numbers.R` | Numbers quoted in the revised manuscript → `revision_numbers.json` | — |
+| `14_revision_occupancy_classes.R` | Taxa found by BAS and by random selection in non-overlapping occupancy classes (number of sites at which a taxon was recorded), and by read support in the local dataset → `revision_occupancy_classes.json` | Table S1 |
+
+```r
+source("10_revision_trajectories.R")          # ~25 min on 6 cores (N_WORKERS); N_SIM=6 gives a quick check
+source("11_revision_summaries.R")             # ~1 min
+source("12_revision_main_trajectory_figs.R")  # ~2 min
+source("13_revision_numbers.R")               # < 1 min
+source("14_revision_occupancy_classes.R")     # < 1 min
+```
+
+On the platform used for the paper (Windows 11, R 4.5.2) the BAS trajectories stored by 10 reproduce the cumulative richness of 01 and 03 exactly, and repeated runs give identical trajectories. On another platform (macOS) the Random and Oracle arms were identical and the BAS arms differed by less than 0.3%.
+
+### Figure numbering in the revised manuscript
+
+Two supplementary figures were moved to the main text in revision. Script and file names keep the numbering of the submitted version.
+
+| Revised manuscript | Submitted version | Script | File |
+|---|---|---|---|
+| Fig. 1 | Fig. 1 | — | `figures/main/Fig1.png` |
+| Fig. 2 | Fig. 2 | 01 | `figures/main/Fig2AB.*` |
+| Fig. 3 | Fig. S3 (redrawn) | 12 | `figures/main/Fig3_SpatialTrajectory_local.*` |
+| Fig. 4 | Fig. 3 | 03 | `figures/main/Fig3AB.*` |
+| Fig. 5 | Fig. S4 (redrawn) | 12 | `figures/main/Fig5_SpatialTrajectory_global.*` |
+| Fig. 6 | Fig. 4 | 04 | `figures/main/Fig4ABC.*` |
+| Fig. S1, S2 | Fig. S1, S2 | 05–07 | `figures/supplementary/FigS1_*.png`, `FigS2_*.png` |
+| Fig. S3 | Fig. S5 | 09 | `figures/supplementary/FigS5_EqualWeights.*` |
+| Fig. S4 | new | 10, 11 | `figures/supplementary/revision_R1/FigS4_Case1_EngineWeights.*` |
+| Fig. S5 | new | 10, 11 | `figures/supplementary/revision_R1/FigS5_RangeRestrictedThresholds.*` |
+| Table S1 | new | 10, 14 | `results/revision_occupancy_classes.json` |
+| Supplementary Animations S1, S2 | animated versions of Fig. S3, S4 | 08 | `figures/supplementary/FigS3_SpatialTrajectory_local.gif`, `FigS4_SpatialTrajectory_global.gif` |
 
 ### Earlier versions
 
@@ -115,10 +159,13 @@ R 4.5.2 (Windows 11, 16 threads, 32 GB RAM was used). Package versions used for 
 
 Also needed when rebuilding the GlobalFungi subset from raw files: `geodata`.
 
+The revision analyses (10–14) were run with the same R version and, in addition, `tidyr` 1.3.2, `jsonlite` 2.0.0, `rnaturalearth` 1.2.0 and `rnaturalearthdata` 1.0.0; `sf` and `ggplot2` had been updated to 1.1.3 and 4.0.4 by then.
+
 ```r
 install.packages(c("gstat","automap","sp","sf","vegan","dplyr","foreach","doParallel",
                    "ranger","Matrix","data.table","terra","geodata","ggplot2",
-                   "patchwork","ggtern","gridExtra","gganimate","gifski"))
+                   "patchwork","ggtern","gridExtra","gganimate","gifski",
+                   "tidyr","jsonlite","rnaturalearth","rnaturalearthdata"))
 ```
 
 ---
@@ -143,6 +190,8 @@ The raw GlobalFungi files (~12 GB) are **not** included. Download from https://g
 
 The 5,000-sample subset was drawn (seed 123) from soil and topsoil samples with coordinates, measured pH and WorldClim values; it spans 341 studies, four sequencing platforms and ITS1/ITS2/both barcodes, and the SH table (ITS1 and ITS2 pooled, as released) was converted to presence/absence without rarefaction. The transformed objects derived from them (`comm_pa_GlobalFungi.rds`, `comm_pa_sp_GlobalFungi.rds`, `comm_hel_GlobalFungi.rds`, 12-column `master_data_GlobalFungi.rds`) are included under CC BY 4.0; see `DATA_LICENSE.md`.
 
+`analysis/revision_manipulated_idx.rds` holds the row indices (in `master_data_GlobalFungi.rds`) of the 192 samples flagged `manipulated == "YES"` in the GlobalFungi sample metadata, matched by `sample_ID`. It is included so that 11 and 13 run without the complete metadata, which is not redistributed; 11 shows how the index is rebuilt when the metadata is available.
+
 ---
 
 ## Results
@@ -153,7 +202,11 @@ The 5,000-sample subset was drawn (seed 123) from soil and topsoil samples with 
 | `results/simulation_results_Fig3AB.rds` | Cumulative richness per (simulation, n, strategy) for Case 2: BAS / BAS (equal weights) / Random / Oracle × 100 evaluation simulations (sims 11–110) × n = 1000…3000 |
 | `results/gridsearch_results_local.rds` | Local weight grid search (66 combinations × 50 simulations) |
 | `results/gridsearch_results_global.rds` | Global weight grid search (66 × 10) |
-| `results/fig4_trajectories.rds` | Range-restricted taxa found and southern share per (simulation, n, strategy), both scales (Fig. 4) |
+| `results/fig4_trajectories.rds` | Range-restricted taxa found and southern share per (simulation, n, strategy), both scales (Fig. 4 of the submitted version; Fig. 6 of the revised manuscript) |
+| `results/revision_trajectories_local.rds`, `results/revision_trajectories_global.rds` | Order in which sites were selected in each evaluation run and strategy, and the predictive skill of the richness model (10) |
+| `results/revision_summary.rds` | Taxa found per (simulation, n, strategy, occupancy threshold), predictive skill, share of manipulated-plot samples and of sites south of 20°N (11) |
+| `results/revision_numbers.json` | Numbers quoted in the revised manuscript (13) |
+| `results/revision_occupancy_classes.json` | Table S1: taxa found in non-overlapping occupancy classes and by read support (14) |
 
 ---
 

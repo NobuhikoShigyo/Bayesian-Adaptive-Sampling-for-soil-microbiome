@@ -14,7 +14,8 @@ You may share and adapt them for any purpose, provided you give appropriate cred
 | `analysis/master_data_GlobalFungi.rds` | 5,000-site table: sample ID, source-paper ID/DOI, coordinates (WGS84 and Mollweide), pH, MAT, MAP, SOC, observed SH richness | GlobalFungi (pH, coordinates, sample and paper IDs); WorldClim 2.1 (MAT, MAP); SoilGrids (SOC) |
 | `analysis/comm_pa_GlobalFungi.rds`, `analysis/comm_pa_sp_GlobalFungi.rds` | Presence/absence of 49,245 UNITE species hypotheses (SH) across the 5,000 sites | GlobalFungi |
 | `analysis/comm_hel_GlobalFungi.rds` | Hellinger-transformed SH abundances across the 5,000 sites | GlobalFungi |
-| `results/*.rds`, `results/*.csv` | Simulation outputs | this repository |
+| `analysis/revision_manipulated_idx.rds` | Row indices (in `master_data_GlobalFungi.rds`) of the 192 samples flagged as experimentally manipulated in the GlobalFungi sample metadata | GlobalFungi |
+| `results/*.rds`, `results/*.json`, `results/*.csv` | Simulation outputs | this repository |
 
 The GlobalFungi-derived files are a **filtered and transformed subset** of GlobalFungi Release 5
 (soil samples with pH, random subsample of 5,000 sites; see `03_BAS_simulation_Fig3AB.R` Step 1).

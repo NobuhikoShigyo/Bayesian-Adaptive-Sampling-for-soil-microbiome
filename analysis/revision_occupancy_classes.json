@@ -1,0 +1,299 @@
+{
+  "local": [
+    {
+      "class": "1 site",
+      "n_taxa": 10462,
+      "n": 20,
+      "BAS": 4733.91,
+      "Random": 3992.27,
+      "Oracle": 5559.4,
+      "diff_pct": 18.57689986,
+      "p": 2.61363535e-31
+    },
+    {
+      "class": "1 site",
+      "n_taxa": 10462,
+      "n": 30,
+      "BAS": 6852.37,
+      "Random": 5960.83,
+      "Oracle": 7705.79,
+      "diff_pct": 14.95664194,
+      "p": 1.90708781e-37
+    },
+    {
+      "class": "2 sites",
+      "n_taxa": 2221,
+      "n": 20,
+      "BAS": 1422.96,
+      "Random": 1370.44,
+      "Oracle": 1546.97,
+      "diff_pct": 3.83234582,
+      "p": 5.70794609e-14
+    },
+    {
+      "class": "2 sites",
+      "n_taxa": 2221,
+      "n": 30,
+      "BAS": 1825.66,
+      "Random": 1816.11,
+      "Oracle": 1917.76,
+      "diff_pct": 0.52584921,
+      "p": 0.1455792
+    },
+    {
+      "class": "3-4 sites",
+      "n_taxa": 1576,
+      "n": 20,
+      "BAS": 1238.26,
+      "Random": 1260.07,
+      "Oracle": 1329.72,
+      "diff_pct": -1.73085622,
+      "p": 0.00011148
+    },
+    {
+      "class": "3-4 sites",
+      "n_taxa": 1576,
+      "n": 30,
+      "BAS": 1434.2,
+      "Random": 1482.57,
+      "Oracle": 1487.34,
+      "diff_pct": -3.26257782,
+      "p": 8.9980699e-16
+    },
+    {
+      "class": "5-8 sites",
+      "n_taxa": 1063,
+      "n": 20,
+      "BAS": 976.86,
+      "Random": 1008.08,
+      "Oracle": 1007.03,
+      "diff_pct": -3.09697643,
+      "p": 2.30264871e-12
+    },
+    {
+      "class": "5-8 sites",
+      "n_taxa": 1063,
+      "n": 30,
+      "BAS": 1031.95,
+      "Random": 1057.11,
+      "Oracle": 1048.47,
+      "diff_pct": -2.38007398,
+      "p": 2.15070758e-17
+    },
+    {
+      "class": ">8 sites",
+      "n_taxa": 1061,
+      "n": 20,
+      "BAS": 1049.03,
+      "Random": 1058.52,
+      "Oracle": 1056.65,
+      "diff_pct": -0.89653478,
+      "p": 4.0586632e-11
+    },
+    {
+      "class": ">8 sites",
+      "n_taxa": 1061,
+      "n": 30,
+      "BAS": 1058.22,
+      "Random": 1060.97,
+      "Oracle": 1060.67,
+      "diff_pct": -0.25919677,
+      "p": 6.96023204e-08
+    },
+    {
+      "class": "All excluding single-site",
+      "n_taxa": 5921,
+      "n": 20,
+      "BAS": 4687.11,
+      "Random": 4697.11,
+      "Oracle": 4940.37,
+      "diff_pct": -0.21289687,
+      "p": 0.46394135
+    },
+    {
+      "class": "All excluding single-site",
+      "n_taxa": 5921,
+      "n": 30,
+      "BAS": 5350.03,
+      "Random": 5416.76,
+      "Oracle": 5514.24,
+      "diff_pct": -1.23191723,
+      "p": 1.93708745e-06
+    },
+    {
+      "class": "Single-site, >=10 reads",
+      "n_taxa": 412,
+      "n": 20,
+      "BAS": 194.69,
+      "Random": 160.59,
+      "Oracle": 209.09,
+      "diff_pct": 21.23419889,
+      "p": 1.57093246e-11
+    },
+    {
+      "class": "Single-site, >=10 reads",
+      "n_taxa": 412,
+      "n": 30,
+      "BAS": 278.13,
+      "Random": 235.21,
+      "Oracle": 259.11,
+      "diff_pct": 18.24752349,
+      "p": 5.35142226e-13
+    },
+    {
+      "class": "All, >=10 reads",
+      "n_taxa": 3514,
+      "n": 20,
+      "BAS": 2955.04,
+      "Random": 2950.4,
+      "Oracle": 3072.02,
+      "diff_pct": 0.15726681,
+      "p": 0.50343986
+    },
+    {
+      "class": "All, >=10 reads",
+      "n_taxa": 3514,
+      "n": 30,
+      "BAS": 3236.09,
+      "Random": 3233.56,
+      "Oracle": 3273.29,
+      "diff_pct": 0.07824194,
+      "p": 0.6766552
+    }
+  ],
+  "global": [
+    {
+      "class": "1 site",
+      "n_taxa": 10459,
+      "n": 1500,
+      "BAS": 5434.04,
+      "Random": 2717.4,
+      "Oracle": 7253.14,
+      "diff_pct": 99.97203209,
+      "p": 8.21192202e-87
+    },
+    {
+      "class": "1 site",
+      "n_taxa": 10459,
+      "n": 3000,
+      "BAS": 9190.46,
+      "Random": 6010.21,
+      "Oracle": 10168.68,
+      "diff_pct": 52.91412446,
+      "p": 1.52222423e-116
+    },
+    {
+      "class": "2-5 sites",
+      "n_taxa": 14522,
+      "n": 1500,
+      "BAS": 10851.88,
+      "Random": 8596.44,
+      "Oracle": 12942.17,
+      "diff_pct": 26.23690737,
+      "p": 3.51562705e-81
+    },
+    {
+      "class": "2-5 sites",
+      "n_taxa": 14522,
+      "n": 3000,
+      "BAS": 14152.81,
+      "Random": 13084.9,
+      "Oracle": 14507.35,
+      "diff_pct": 8.16139214,
+      "p": 5.53935492e-90
+    },
+    {
+      "class": "6-10 sites",
+      "n_taxa": 6776,
+      "n": 1500,
+      "BAS": 6332.21,
+      "Random": 6054.29,
+      "Oracle": 6673.48,
+      "diff_pct": 4.59046395,
+      "p": 2.85211252e-56
+    },
+    {
+      "class": "6-10 sites",
+      "n_taxa": 6776,
+      "n": 3000,
+      "BAS": 6766.01,
+      "Random": 6759.9,
+      "Oracle": 6776,
+      "diff_pct": 0.09038595,
+      "p": 9.47431392e-15
+    },
+    {
+      "class": "11-25 sites",
+      "n_taxa": 8056,
+      "n": 1500,
+      "BAS": 7959.84,
+      "Random": 7917.11,
+      "Oracle": 8044.79,
+      "diff_pct": 0.53971714,
+      "p": 2.65311519e-18
+    },
+    {
+      "class": "11-25 sites",
+      "n_taxa": 8056,
+      "n": 3000,
+      "BAS": 8054.15,
+      "Random": 8055.84,
+      "Oracle": 8056,
+      "diff_pct": -0.02097857,
+      "p": 7.93076015e-07
+    },
+    {
+      "class": ">25 sites",
+      "n_taxa": 9432,
+      "n": 1500,
+      "BAS": 9426.54,
+      "Random": 9429.1,
+      "Oracle": 9432,
+      "diff_pct": -0.02714999,
+      "p": 1.09113514e-06
+    },
+    {
+      "class": ">25 sites",
+      "n_taxa": 9432,
+      "n": 3000,
+      "BAS": 9432,
+      "Random": 9432,
+      "Oracle": 9432,
+      "diff_pct": 0,
+      "p": null
+    },
+    {
+      "class": "All excluding single-site",
+      "n_taxa": 38786,
+      "n": 1500,
+      "BAS": 34570.47,
+      "Random": 31996.94,
+      "Oracle": 37092.44,
+      "diff_pct": 8.04305037,
+      "p": 9.67076671e-79
+    },
+    {
+      "class": "All excluding single-site",
+      "n_taxa": 38786,
+      "n": 3000,
+      "BAS": 38404.97,
+      "Random": 37332.64,
+      "Oracle": 38771.35,
+      "diff_pct": 2.87236584,
+      "p": 5.77192078e-89
+    }
+  ],
+  "info": {
+    "local_reads_per_sample": [
+      4148,
+      4722
+    ],
+    "local_reads_median": 4476,
+    "single_site": 10462,
+    "single_site_1read": 4512,
+    "single_site_2reads": 2415,
+    "single_site_median_reads": 2,
+    "single_site_ge10": 412,
+    "all_ge10": 3514
+  }
+}
